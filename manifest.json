@@ -1,0 +1,9 @@
+{
+  "name": "MathsMax – Corrige mon brouillon",
+  "short_name": "MathsMax",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfcff",
+  "theme_color": "#1d2b4f",
+  "description": "Cours, exercices, annales et correction de brouillons de maths par IA."
+}
