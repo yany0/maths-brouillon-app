@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Corrige mon brouillon – Maths</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfcff;--grid:#d6e0f2;--ink:#1d2b4f;--muted:#5b6785;--red:#d1332e;--green:#1f7a4d;--amber:#a35f00;--card:#ffffffcc;--line:#c3cfe6;--btn:#1d2b4f;--btnt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a2b;--grid:#222c47;--ink:#e6ebf8;--muted:#9aa6c4;--red:#ff7a72;--green:#6fd3a0;--amber:#f2b866;--card:#1a2238cc;--line:#2f3b5e;--btn:#e6ebf8;--btnt:#141a2b}}
+:root[data-theme="dark"]{--paper:#141a2b;--grid:#222c47;--ink:#e6ebf8;--muted:#9aa6c4;--red:#ff7a72;--green:#6fd3a0;--amber:#f2b866;--card:#1a2238cc;--line:#2f3b5e;--btn:#e6ebf8;--btnt:#141a2b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 64px 34px;position:relative}
+main::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+h1{font:700 30px/1.15 "Schibsted Grotesk",sans-serif;margin:8px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 22px}
+.pen{font-family:Caveat,"Segoe Script",cursive;color:var(--red);font-weight:700}
+label,.lab{display:block;font-weight:600;margin:18px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:14px}
+textarea,select,input[type="text"],input[type="email"]{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:8px;padding:14px;background:var(--card);cursor:pointer}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.drop img{width:64px;height:64px;object-fit:cover;border-radius:4px;display:none}
+.btn{display:inline-block;font:600 17px "Schibsted Grotesk",sans-serif;background:var(--btn);color:var(--btnt);border:0;border-radius:8px;padding:13px 20px;cursor:pointer;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-top:10px;padding:9px 14px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.tips{font-size:13px;color:var(--muted);margin:6px 0 0}
+#out{margin-top:30px}
+.mark{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.score{font:700 44px/1 Caveat,cursive;color:var(--red);border:3px solid var(--red);border-radius:50%/60%;padding:10px 20px 6px;transform:rotate(-4deg);white-space:nowrap}
+.sec{margin:26px 0 0}
+.sec h2{font:700 23px/1.2 Caveat,cursive;color:var(--red);margin:0 0 8px}
+.sec.ok h2{color:var(--green)}
+.sec.tr h2{color:var(--ink)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0}
+.card.err{border-left:5px solid var(--red)}
+.card.ok{border-left:5px solid var(--green)}
+.card.warn{border-left:5px solid var(--amber)}
+.tr-lines{margin:0;padding-left:22px;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.tr-lines li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:0 9px;margin-right:6px}
+.quote{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--grid);border-radius:4px;padding:2px 6px}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+.err-msg{color:var(--red);font-weight:600}
+.ok-msg{color:var(--green);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.spin{animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}}
+.spin{display:inline-block}
+</style>
+</head>
+<body>
+<main>
+<p class="pen" style="font-size:22px;margin:0">Maths · Brouillon &amp; Révisions</p>
+<h1>Corrige mon brouillon</h1>
+<p class="lead">Envoie ton brouillon : tu vois d’abord ce qui est lu ligne par ligne, puis ce qui est juste, l’erreur repérée, tes points estimés et un exercice jumeau.</p>
+
+<label for="niveau">Niveau</label>
+<select id="niveau">
+  <option value="3e / Brevet" selected>3ᵉ / Brevet</option>
+  <option value="Collège (6e–4e)">Collège (6ᵉ–4ᵉ)</option>
+  <option value="Lycée (2de–Terminale)">Lycée (2ᵈᵉ–Terminale)</option>
+  <option value="Études supérieures / BTS">Études supérieures / BTS</option>
+</select>
+
+<label for="enonce">Énoncé de l’exercice <span class="hint">(recommandé, pour une correction plus juste)</span></label>
+<textarea id="enonce" placeholder="Ex. : Résoudre l’équation 3x + 5 = 2x − 7"></textarea>
+
+<div id="photo">
+<span class="lab">Photo de ton brouillon</span>
+<label class="drop" for="file" style="margin:0;font-weight:400">
+<input id="file" type="file" accept="image/*" capture="environment">
+<img id="thumb" alt="Aperçu du brouillon">
+<span id="filetxt">Prendre ou choisir une photo</span>
+</label>
+<p class="tips">Conseil : bonne lumière, feuille à plat, cadre serré sur tes calculs sans ombre ni rature illisible.</p>
+</div>
+
+<label for="texte">Ou recopie ton brouillon <span class="hint">(une ligne de calcul par ligne)</span></label>
+<textarea id="texte" placeholder="3x + 5 = 2x − 7&#10;3x − 2x = −7 + 5&#10;x = −2"></textarea>
+
+<button class="btn" id="go">Corriger mon brouillon</button>
+<p class="note">Ne mets pas ton nom sur la photo. Les points sont une estimation indicative, pas une note officielle.</p>
+
+<div id="out" aria-live="polite"></div>
+
+<section class="sec" id="cours-bloc">
+  <h2>Besoin d’un coup de pouce en cours en ligne ?</h2>
+  <div class="card">
+    <p style="margin:0 0 10px">Si une notion bloque malgré l’exercice jumeau, prépare ta demande de cours particulier en ligne avec un résumé de ta démarche.</p>
+    <label for="contact-nom" style="margin-top:8px">Prénom / Nom (ou parent)</label>
+    <input id="contact-nom" type="text" placeholder="Ex. : Lucas / Mme Martin">
+    <label for="contact-email" style="margin-top:10px">Email de contact</label>
+    <input id="contact-email" type="email" placeholder="exemple@domaine.fr">
+    <label for="contact-resume" style="margin-top:10px">Notion ou blocage à travailler</label>
+    <textarea id="contact-resume" style="min-height:72px" placeholder="Décris le chapitre, tes disponibilités et ce qui te pose problème."></textarea>
+    <button class="btn ghost" type="button" id="prepare-demande">Générer le résumé de demande</button>
+    <div id="demande-apercu" class="note" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let imgBase64=null,mimeType="image/jpeg";
+
+$("#file").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const url=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
+  const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+  const k=Math.min(1,2048/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  const dataUrl=c.toDataURL("image/jpeg",.9);
+  imgBase64=dataUrl.split(",")[1]||null;
+  mimeType="image/jpeg";
+  $("#thumb").src=c.toDataURL("image/jpeg",.45);$("#thumb").style.display="block";
+  $("#filetxt").textContent="Photo prête · toucher pour changer";
+ }catch(err){imgBase64=null;$("#filetxt").textContent="Photo illisible, essaie-en une autre."}
+});
+
+$("#go").addEventListener("click",async()=>{
+ const en=$("#enonce").value.trim(),tx=$("#texte").value.trim(),nv=$("#niveau").value,out=$("#out");
+ if(!tx&&!imgBase64){out.replaceChildren(h("p","err-msg","Ajoute une photo ou recopie ton brouillon pour commencer."));return}
+ const b=$("#go");b.disabled=true;
+ const w=h("p","pen","");w.style.fontSize="26px";const s=h("span","spin","✎");w.append(s," Je lis et corrige ton brouillon…");out.replaceChildren(w);
+ try{
+  const res=await fetch("/api/corriger",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({enonce:en,texte:tx,imageBase64:imgBase64,mimeType,niveau:nv})
+  });
+  const d=await res.json();
+  if(!res.ok){out.replaceChildren(h("p","err-msg",d.error||"Erreur lors de la correction."));b.disabled=false;return}
+  render(d,out);
+ }catch(e){out.replaceChildren(h("p","err-msg","Impossible de joindre le serveur. Vérifie ta connexion ou réessaie."))}
+ b.disabled=false;
+});
+
+$("#prepare-demande").addEventListener("click",()=>{
+ const nom=$("#contact-nom").value.trim()||"(non renseigné)";
+ const email=$("#contact-email").value.trim()||"(non renseigné)";
+ const detail=$("#contact-resume").value.trim()||$("#enonce").value.trim()||"(à préciser)";
+ const nv=$("#niveau").value;
+ const box=$("#demande-apercu");
+ box.replaceChildren(
+  h("p","ok-msg","Résumé prêt à copier ou envoyer :"),
+  h("p","","Contact : "+nom+" ("+email+") — Niveau : "+nv),
+  h("p","","Sujet : "+detail)
+ );
+ if($("#contact-resume").value.trim()===""&&$("#enonce").value.trim()!==""){
+  $("#contact-resume").value="Niveau : "+nv+" | Exercice : "+$("#enonce").value.trim();
+ }
+});
+
+function render(d,out){
+ out.replaceChildren();
+ if(!d||d.lisible===false){out.append(h("p","err-msg",(d&&d.resume)||"Je n’arrive pas à lire ce brouillon. Essaie une photo plus nette ou recopie-le."));return}
+
+ if((d.transcription||[]).length){
+  const s=h("section","sec tr");
+  s.append(h("h2","","Ce que j’ai lu sur ton brouillon"));
+  const c=h("div","card");
+  const ol=h("ol","tr-lines");
+  d.transcription.forEach(line=>ol.append(h("li","",line)));
+  c.append(ol);
+  s.append(c);
+  if((d.incertitudes||[]).length){
+   const w=h("div","card warn");
+   w.append(h("div","","Point(s) à vérifier sur la lecture :"));
+   const ul=h("ul","");ul.style.margin="6px 0 0";ul.style.paddingLeft="20px";
+   d.incertitudes.forEach(u=>ul.append(h("li","",u)));
+   w.append(ul);
+   s.append(w);
+  }
+  const fix=h("button","btn ghost","Mauvaise lecture ? Corriger le texte");
+  fix.type="button";
+  fix.onclick=()=>{
+   $("#texte").value=d.transcription.join("\n");
+   $("#texte").focus();
+   $("#texte").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  s.append(fix);
+  out.append(s);
+ }
+
+ const top=h("div","mark");
+ if(d.points&&d.points.sur){top.append(h("div","score",`${d.points.obtenus} / ${d.points.sur}`))}
+ const tt=h("div");tt.append(h("div","pen",d.resume||""));tt.lastChild.style.fontSize="24px";
+ if(d.points&&d.points.detail)tt.append(h("div","note",d.points.detail));
+ top.append(tt);out.append(top);
+
+ if((d.juste||[]).length){const s=h("section","sec ok");s.append(h("h2","","Ce qui est juste"));d.juste.forEach(x=>s.append(h("div","card ok",x)));out.append(s)}
+ if((d.erreurs||[]).length){const s=h("section","sec");s.append(h("h2","","Où tu perds des points"));
+  d.erreurs.forEach(x=>{const c=h("div","card err");const p=h("div");p.append(h("span","tag",x.type||"erreur"),h("span","quote",x.ligne||""));c.append(p,h("div","",x.quoi||""));
+   if(x.indice){const dt=h("details");dt.append(h("summary","","Voir l’indice"),h("div","",x.indice));c.append(dt)}s.append(c)});out.append(s)}
+ if((d.etapes||[]).length){const s=h("section","sec");s.append(h("h2","","Correction pas à pas"));
+  const box=h("div");const nb=h("button","btn ghost","Voir l’étape suivante");nb.type="button";let i=0;
+  const next=()=>{const c=h("div","card",d.etapes[i]);box.append(c);i++;if(i>=d.etapes.length)nb.hidden=true};
+  nb.onclick=next;next();s.append(box,nb);out.append(s)}
+ if(d.simple){const s=h("section","sec");const dt=h("details");dt.append(h("summary","pen","Je n’ai toujours pas compris : explique simplement"),h("div","card",d.simple));s.append(dt);out.append(s)}
+ if(d.jumeau&&d.jumeau.enonce){const s=h("section","sec");s.append(h("h2","","Exercice jumeau"),h("div","note","Même notion, nouveaux chiffres. Essaie seul(e), puis compare."),h("div","card",d.jumeau.enonce));
+  if(d.jumeau.indice){const a=h("details");a.append(h("summary","","Indice"),h("div","",d.jumeau.indice));s.append(a)}
+  if(d.jumeau.solution){const a=h("details");a.append(h("summary","","Voir la solution"),h("div","card",d.jumeau.solution));s.append(a)}
+  out.append(s)}
+
+ const rec=$("#contact-resume");
+ if(rec&&!rec.value.trim()){
+  const errTxt=(d.erreurs||[]).map(e=>e.quoi).filter(Boolean).join(" ; ");
+  rec.value="Niveau : "+$("#niveau").value+" | Bilan : "+(d.resume||"")+(errTxt?" | Blocages : "+errTxt:"");
+ }
+}
+</script>
+</body>
+</html>
